@@ -35,7 +35,10 @@ bower_components
 .lock-wscript
 
 # Compiled binary addons (https://nodejs.org/api/addons.html)
+# Build & Distribution outputs
+build/
 build/Release
+dist/
 
 # Dependency directories
 node_modules/
@@ -80,7 +83,7 @@ out
 
 # Nuxt.js build / generate output
 .nuxt
-dist
+dist/
 .output
 
 # NitroJS
@@ -93,7 +96,7 @@ dist
 # public
 
 # vuepress build output
-.vuepress/dist
+.vuepress/dist/
 
 # vuepress v2.x temp directory
 .temp
@@ -102,7 +105,7 @@ dist
 .svelte-kit/
 
 # vitepress build output
-**/.vitepress/dist
+**/.vitepress/dist/
 
 # vitepress cache directory
 **/.vitepress/cache
