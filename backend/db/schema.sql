@@ -77,12 +77,13 @@ EXCEPTION
     WHEN duplicate_object THEN NULL;
 END $$;
 
--- Per Design Section 3.4.5 & SRS Table 4.2
+-- Per Design Section 3.4.5, SRS Table 4.2 & hold-expiry workflow
 DO $$ BEGIN
     CREATE TYPE reservation_status AS ENUM (
         'Pending',
         'Active',
         'Fulfilled',
+        'Expired',
         'Cancelled'
     );
 EXCEPTION
