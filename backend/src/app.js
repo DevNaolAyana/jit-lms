@@ -3,7 +3,9 @@ const cors = require('cors');
 
 const authRoutes = require('./routes/authRoutes');
 const catalogRoutes = require('./routes/catalogRoutes');
+const loanRoutes = require('./routes/loanRoutes');
 const memberRoutes = require('./routes/memberRoutes');
+const reservationRoutes = require('./routes/reservationRoutes');
 const AppError = require('./utils/AppError');
 
 const app = express();
@@ -17,7 +19,9 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/catalog', catalogRoutes);
+app.use('/api/loans', loanRoutes);
 app.use('/api/members', memberRoutes);
+app.use('/api/reservations', reservationRoutes);
 
 app.use((_req, _res, next) => {
   next(new AppError('Route not found.', 404, 'NOT_FOUND'));
