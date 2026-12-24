@@ -62,7 +62,7 @@ export default function MemberManagePage() {
           >
             {tab}{' '}
             {tab === 'PendingActivation' && pendingCount > 0 ? (
-              <span className="nav-badge" style={{ marginLeft: 4 }}>
+              <span className="ju-nav-badge" style={{ marginLeft: 4 }}>
                 {pendingCount}
               </span>
             ) : null}
