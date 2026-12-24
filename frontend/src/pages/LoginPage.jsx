@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import JuLogo from '../components/JuLogo';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -27,61 +28,64 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="auth-wrapper">
+    <div className="auth-section">
       <div className="auth-card">
-        <div style={{ textAlign: 'center', marginBottom: 18 }}>
-          <h1 style={{ margin: 0, color: '#0f3d6e' }}>JIT Library Management System</h1>
-          <p className="muted" style={{ margin: '6px 0 0' }}>
-            Jimma Institute of Technology Library Portal
-          </p>
+        <div className="auth-card-header">
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <JuLogo height={56} />
+          </div>
+          <h1>JIMMA UNIVERSITY</h1>
+          <p>JIMMA UNIVERSITY LIBRARY (JIT LMS)</p>
         </div>
 
-        <div className="auth-tabs">
-          <Link to="/login" className="auth-tab active">
-            Login
-          </Link>
-          <Link to="/register" className="auth-tab">
-            Register
-          </Link>
+        <div className="auth-card-body">
+          <div className="auth-tabs">
+            <Link to="/login" className="auth-tab active">
+              Login
+            </Link>
+            <Link to="/register" className="auth-tab">
+              Register
+            </Link>
+          </div>
+
+          {error && <div className="alert alert-error">{error}</div>}
+
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="username">Username</label>
+              <input
+                id="username"
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Enter your username"
+                required
+                autoFocus
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="btn btn-primary"
+              style={{ width: '100%', marginTop: 8 }}
+              disabled={submitting}
+            >
+              {submitting ? 'Signing in...' : 'Sign In to Portal'}
+            </button>
+          </form>
         </div>
-
-        {error && <div className="alert alert-error">{error}</div>}
-
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="username">Username</label>
-            <input
-              id="username"
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter your username"
-              required
-              autoFocus
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              required
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="btn btn-primary"
-            style={{ width: '100%', marginTop: 8 }}
-            disabled={submitting}
-          >
-            {submitting ? 'Signing in...' : 'Sign In'}
-          </button>
-        </form>
       </div>
     </div>
   );
