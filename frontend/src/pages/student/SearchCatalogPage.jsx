@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../../api/client';
 
 const STATUS_BADGE = (status) => `badge badge-${String(status || '').toLowerCase()}`;
 
 export default function SearchCatalogPage() {
-  const [field, setField] = useState('title');
-  const [query, setQuery] = useState('');
+  const [searchParams] = useSearchParams();
+  const [field, setField] = useState(searchParams.get('field') || 'title');
+  const [query, setQuery] = useState(searchParams.get('query') || '');
   const [statusFilter, setStatusFilter] = useState('');
   const [page, setPage] = useState(1);
   const [books, setBooks] = useState([]);
