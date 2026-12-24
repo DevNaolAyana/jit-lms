@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
+import LibraryHomePage from './pages/LibraryHomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import SearchCatalogPage from './pages/student/SearchCatalogPage';
@@ -26,7 +27,11 @@ function homeRouteForRole(role) {
 function ProtectedRoute({ allowedRoles, children }) {
   const { user, loading } = useAuth();
   if (loading) {
-    return <div className="alert alert-info" style={{ margin: 24 }}>Loading session...</div>;
+    return (
+      <Layout>
+        <div className="alert alert-info">Loading session...</div>
+      </Layout>
+    );
   }
   if (!user) {
     return <Navigate to="/login" replace />;
@@ -41,18 +46,49 @@ export default function App() {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return <div className="alert alert-info" style={{ margin: 24 }}>Loading JIT LMS...</div>;
+    return (
+      <Layout>
+        <div className="alert alert-info">Loading JIT LMS...</div>
+      </Layout>
+    );
   }
 
   return (
     <Routes>
+      {/* Public Jimma University Library Home */}
+      <Route
+        path="/"
+        element={
+          <Layout fullWidth>
+            <LibraryHomePage />
+          </Layout>
+        }
+      />
+
+      {/* Auth Pages with global JU Header & Footer */}
       <Route
         path="/login"
-        element={user ? <Navigate to={homeRouteForRole(user.role)} replace /> : <LoginPage />}
+        element={
+          user ? (
+            <Navigate to={homeRouteForRole(user.role)} replace />
+          ) : (
+            <Layout fullWidth>
+              <LoginPage />
+            </Layout>
+          )
+        }
       />
       <Route
         path="/register"
-        element={user ? <Navigate to={homeRouteForRole(user.role)} replace /> : <RegisterPage />}
+        element={
+          user ? (
+            <Navigate to={homeRouteForRole(user.role)} replace />
+          ) : (
+            <Layout fullWidth>
+              <RegisterPage />
+            </Layout>
+          )
+        }
       />
 
       {/* Student / Academic Staff Portal */}
@@ -157,10 +193,8 @@ export default function App() {
         }
       />
 
-      <Route
-        path="*"
-        element={<Navigate to={user ? homeRouteForRole(user.role) : '/login'} replace />}
-      />
+      {/* Fallback */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
