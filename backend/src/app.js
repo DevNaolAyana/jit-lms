@@ -1,10 +1,12 @@
 const express = require('express');
 const cors = require('cors');
 
+const adminRoutes = require('./routes/adminRoutes');
 const authRoutes = require('./routes/authRoutes');
 const catalogRoutes = require('./routes/catalogRoutes');
 const loanRoutes = require('./routes/loanRoutes');
 const memberRoutes = require('./routes/memberRoutes');
+const reportRoutes = require('./routes/reportRoutes');
 const reservationRoutes = require('./routes/reservationRoutes');
 const AppError = require('./utils/AppError');
 
@@ -17,10 +19,12 @@ app.get('/api/health', (_req, res) => {
   res.status(200).json({ status: 'ok', service: 'jit-lms-api' });
 });
 
+app.use('/api/admin', adminRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/catalog', catalogRoutes);
 app.use('/api/loans', loanRoutes);
 app.use('/api/members', memberRoutes);
+app.use('/api/reports', reportRoutes);
 app.use('/api/reservations', reservationRoutes);
 
 app.use((_req, _res, next) => {
