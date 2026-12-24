@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import JuLogo from '../components/JuLogo';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -49,124 +50,127 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="auth-wrapper">
-      <div className="auth-card" style={{ maxWidth: 520 }}>
-        <div style={{ textAlign: 'center', marginBottom: 18 }}>
-          <h1 style={{ margin: 0, color: '#0f3d6e' }}>JIT LMS Self-Registration</h1>
-          <p className="muted" style={{ margin: '6px 0 0' }}>
-            Register with your Jimma University ID (JU/XXXX/YY)
-          </p>
+    <div className="auth-section">
+      <div className="auth-card" style={{ maxWidth: 540 }}>
+        <div className="auth-card-header">
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <JuLogo height={56} />
+          </div>
+          <h1>JIMMA UNIVERSITY</h1>
+          <p>STUDENT &amp; STAFF SELF-REGISTRATION</p>
         </div>
 
-        <div className="auth-tabs">
-          <Link to="/login" className="auth-tab">
-            Login
-          </Link>
-          <Link to="/register" className="auth-tab active">
-            Register
-          </Link>
-        </div>
-
-        {error && <div className="alert alert-error">{error}</div>}
-        {success && <div className="alert alert-success">{success}</div>}
-
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="universityID">University ID (JU/XXXX/YY)</label>
-            <input
-              id="universityID"
-              name="universityID"
-              type="text"
-              value={form.universityID}
-              onChange={handleChange}
-              placeholder="e.g., JU/0771/16"
-              required
-            />
+        <div className="auth-card-body">
+          <div className="auth-tabs">
+            <Link to="/login" className="auth-tab">
+              Login
+            </Link>
+            <Link to="/register" className="auth-tab active">
+              Register
+            </Link>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="fullName">Full Name</label>
-            <input
-              id="fullName"
-              name="fullName"
-              type="text"
-              value={form.fullName}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          {error && <div className="alert alert-error">{error}</div>}
+          {success && <div className="alert alert-success">{success}</div>}
 
-          <div className="form-row">
+          <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor="username">Username</label>
+              <label htmlFor="universityID">University ID (JU/XXXX/YY)</label>
               <input
-                id="username"
-                name="username"
+                id="universityID"
+                name="universityID"
                 type="text"
-                value={form.username}
+                value={form.universityID}
                 onChange={handleChange}
+                placeholder="e.g., JU/0771/16"
                 required
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="role">Member Role</label>
-              <select id="role" name="role" value={form.role} onChange={handleChange}>
-                <option value="student">Student</option>
-                <option value="staff">Academic Staff</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="form-row">
-            <div className="form-group">
-              <label htmlFor="email">Email</label>
+              <label htmlFor="fullName">Full Name</label>
               <input
-                id="email"
-                name="email"
-                type="email"
-                value={form.email}
+                id="fullName"
+                name="fullName"
+                type="text"
+                value={form.fullName}
                 onChange={handleChange}
-                placeholder="name@jit.ju.edu.et"
                 required
               />
             </div>
 
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="username">Username</label>
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  value={form.username}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="role">Member Role</label>
+                <select id="role" name="role" value={form.role} onChange={handleChange}>
+                  <option value="student">Student</option>
+                  <option value="staff">Academic Staff</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="name@jit.ju.edu.et"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="phoneNumber">Phone Number</label>
+                <input
+                  id="phoneNumber"
+                  name="phoneNumber"
+                  type="text"
+                  value={form.phoneNumber}
+                  onChange={handleChange}
+                  placeholder="+251911000000"
+                />
+              </div>
+            </div>
+
             <div className="form-group">
-              <label htmlFor="phoneNumber">Phone Number</label>
+              <label htmlFor="password">Password</label>
               <input
-                id="phoneNumber"
-                name="phoneNumber"
-                type="text"
-                value={form.phoneNumber}
+                id="password"
+                name="password"
+                type="password"
+                value={form.password}
                 onChange={handleChange}
-                placeholder="+251911000000"
+                minLength={6}
+                required
               />
             </div>
-          </div>
 
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              value={form.password}
-              onChange={handleChange}
-              minLength={6}
-              required
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="btn btn-primary"
-            style={{ width: '100%', marginTop: 8 }}
-            disabled={submitting}
-          >
-            {submitting ? 'Submitting...' : 'Submit Registration'}
-          </button>
-        </form>
+            <button
+              type="submit"
+              className="btn btn-primary"
+              style={{ width: '100%', marginTop: 8 }}
+              disabled={submitting}
+            >
+              {submitting ? 'Submitting...' : 'Submit Registration'}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );
