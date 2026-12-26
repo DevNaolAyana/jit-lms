@@ -15,7 +15,7 @@ export default function LibraryHomePage() {
       params.set('field', searchField);
       params.set('query', searchQuery.trim());
     }
-    const target = `/catalog${params.toString() ? `?${params.toString()}` : ''}`;
+    const target = `/student/search${params.toString() ? `?${params.toString()}` : ''}`;
     navigate(user ? target : '/login');
   };
 
@@ -145,20 +145,39 @@ export default function LibraryHomePage() {
               </p>
             </div>
             <div className="card" style={{ marginBottom: 0 }}>
-              <h3 style={{ marginTop: 0, color: '#004A8D' }}>Quick Portal Links</h3>
+              <h3 style={{ marginTop: 0, color: '#0b437f' }}>Quick Portal &amp; JU Resources</h3>
               <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 2 }}>
                 <li>
-                  <Link to="/catalog">Search Unified OPAC Catalog</Link>
+                  <Link to={user ? '/student/search' : '/login'}>
+                    Search Unified OPAC Catalog
+                  </Link>
                 </li>
                 <li>
-                  <Link to="/register">Online Student / Staff Self-Registration (UC-03)</Link>
+                  <a href="https://ju.edu.et/jit/" target="_blank" rel="noopener noreferrer">
+                    Jimma Institute of Technology (JIT)
+                  </a>
                 </li>
                 <li>
-                  <Link to="/login">Librarian &amp; Administrator Desk Sign-In</Link>
+                  <a
+                    href="https://ju.edu.et/ju-library/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Official JU Library Portal
+                  </a>
                 </li>
                 <li>
-                  <a href="https://repository.ju.edu.et/" target="_blank" rel="noreferrer">
-                    Jimma University Institutional Repository
+                  <a
+                    href="https://ju.edu.et/academic-calendar/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    JU Academic Calendar
+                  </a>
+                </li>
+                <li>
+                  <a href="https://ju.edu.et/ict/" target="_blank" rel="noopener noreferrer">
+                    ICT Development Office
                   </a>
                 </li>
               </ul>
@@ -198,7 +217,7 @@ export default function LibraryHomePage() {
               <span className="badge badge-reserved" style={{ marginBottom: 10 }}>
                 Upcoming Training
               </span>
-              <h3 style={{ margin: '6px 0 8px', color: '#004A8D' }}>
+              <h3 style={{ margin: '6px 0 8px', color: '#0b437f' }}>
                 Ethical Research &amp; Library Systems Workshop
               </h3>
               <p className="muted" style={{ margin: '0 0 12px' }}>
@@ -214,7 +233,7 @@ export default function LibraryHomePage() {
               <span className="badge badge-available" style={{ marginBottom: 10 }}>
                 E-Resource Update
               </span>
-              <h3 style={{ margin: '6px 0 8px', color: '#004A8D' }}>
+              <h3 style={{ margin: '6px 0 8px', color: '#0b437f' }}>
                 New Subscribed Springer Journals
               </h3>
               <p className="muted" style={{ margin: '0 0 12px' }}>
