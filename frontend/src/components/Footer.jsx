@@ -1,14 +1,57 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import JuLogo from './JuLogo';
 
+const IMPORTANT_LINKS = [
+  { label: 'Library', href: 'https://ju.edu.et/ju-library/' },
+  { label: 'Admission', href: 'https://ju.edu.et/admission/' },
+  {
+    label: 'Application Form',
+    href: 'https://ju.edu.et/application-for-graduate-admission/',
+  },
+  { label: 'Tuition Fee', href: 'https://ju.edu.et/tuition-fee-2/' },
+  {
+    label: 'Women & Youth Affairs',
+    href: 'https://ju.edu.et/women-and-youth-affairs-office-2/',
+  },
+  { label: 'Student Union', href: 'https://ju.edu.et/student-union/' },
+  { label: 'Contact Us', href: 'https://ju.edu.et/contact-us/' },
+];
+
+const COLLEGE_LINKS = [
+  { label: 'Institute of Technology', href: 'https://ju.edu.et/jit/' },
+  { label: 'Agri & Veterinary Medicine', href: 'https://ju.edu.et/agri/' },
+  { label: 'Health Institutes', href: 'https://ju.edu.et/health-institute/' },
+  { label: 'Natural Science', href: 'https://ju.edu.et/natural-sciences/' },
+  {
+    label: 'Social Science',
+    href: 'https://ju.edu.et/social-sciences-and-humanities/',
+  },
+  {
+    label: 'Business & Economics',
+    href: 'https://ju.edu.et/college-of-business-and-conomics/',
+  },
+  { label: 'Law & Governance', href: 'https://ju.edu.et/law-and-governance/' },
+];
+
 const FEATURED_LINKS = [
-  { label: 'E-learning', href: 'https://ju.edu.et/', external: true },
-  { label: 'Grade System', href: 'https://ju.edu.et/', external: true },
-  { label: 'Resource Servers', href: 'https://ju.edu.et/', external: true },
-  { label: 'JU-Mail System', href: 'https://ju.edu.et/', external: true },
-  { label: 'OPAC Catalog', to: '/catalog' },
-  { label: 'Member Portal', to: '/login' },
+  { label: 'Official Website', href: 'https://www.ju.edu.et' },
+  { label: 'Academic Calendar', href: 'https://ju.edu.et/academic-calendar/' },
+  { label: 'ASTI Ethiopia', href: 'https://www.asti.cgiar.org/ethiopia' },
+  { label: 'ICT Development Office', href: 'https://ju.edu.et/ict/' },
+  { label: 'Community Radio', href: 'https://ju.edu.et/community-radio/' },
+  {
+    label: 'JU Legislations',
+    href: 'https://ju.edu.et/plan-and-programme-budget/',
+  },
+  { label: 'Budget Utilization', href: 'https://ju.edu.et/budget-utilization/' },
+  {
+    label: 'Procurement & Property',
+    href: 'https://ju.edu.et/jimma-university-procurement-property-administration-directorate-office/',
+  },
+  {
+    label: 'Jimma Medical Center',
+    href: 'https://ju.edu.et/jimma-medical-center/',
+  },
 ];
 
 export default function Footer() {
@@ -22,14 +65,14 @@ export default function Footer() {
         <div className="ju-footer-main">
           <div className="container">
             <div className="ju-footer-grid">
-              {/* Column 1 — JU Library */}
+              {/* Column 1 — JU Library & External Relations */}
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-                  <JuLogo height={48} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+                  <JuLogo height={44} />
                   <div>
-                    <div style={{ fontSize: 18, fontWeight: 800 }}>JU Library</div>
-                    <div style={{ fontSize: 12, color: '#FFC600', fontWeight: 600 }}>
-                      Jimma University Library System
+                    <div style={{ fontSize: 17, fontWeight: 800 }}>JU Library</div>
+                    <div style={{ fontSize: 11.5, color: '#ffd700', fontWeight: 600 }}>
+                      External Relations &amp; Library
                     </div>
                   </div>
                 </div>
@@ -38,39 +81,52 @@ export default function Footer() {
                   <br />
                   Jimma University Library System Director
                 </p>
-                <p className="ju-footer-text">Phone No : +251 919118944</p>
-                <div className="ju-footer-social" aria-label="Social Links">
+                <p className="ju-footer-text">
+                  <span style={{ color: '#ffd700' }}>📞</span> Phone No: +251 919118944
+                </p>
+                <p className="ju-footer-text">
+                  <span style={{ color: '#ffd700' }}>📍</span> P.O. Box: 307 / 378, President
+                  Building, Jimma
+                </p>
+                <p className="ju-footer-text">
+                  <span style={{ color: '#ffd700' }}>✉</span>{' '}
+                  <a href="mailto:ero@ju.edu.et" style={{ color: '#FFFFFF' }}>
+                    ero@ju.edu.et
+                  </a>
+                </p>
+
+                <div className="ju-footer-social" aria-label="Official Social Links">
                   <a
-                    href="https://ju.edu.et/"
+                    href="https://web.facebook.com/JimmaUniv/?_rdc=1&_rdr#"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="ju-social-btn"
                     title="Facebook"
                   >
                     f
                   </a>
                   <a
-                    href="https://ju.edu.et/"
+                    href="https://x.com/JimmaUniv"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="ju-social-btn"
                     title="X / Twitter"
                   >
                     X
                   </a>
                   <a
-                    href="https://ju.edu.et/"
+                    href="https://www.youtube.com/channel/UCtyhlHBXkxzIsS20ZPd3vow"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="ju-social-btn"
                     title="YouTube"
                   >
                     ▶
                   </a>
                   <a
-                    href="https://ju.edu.et/"
+                    href="https://www.linkedin.com/school/jimma-university/posts/?feedView=all"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="ju-social-btn"
                     title="LinkedIn"
                   >
@@ -79,58 +135,48 @@ export default function Footer() {
                 </div>
               </div>
 
-              {/* Column 2 — Featured Links */}
+              {/* Column 2 — Important Links */}
               <div>
-                <h3 className="ju-footer-heading">Featured Links</h3>
-                <ul className="ju-featured-links">
-                  {FEATURED_LINKS.map((item) => (
+                <h3 className="ju-footer-heading">Important Links</h3>
+                <ul className="ju-footer-links">
+                  {IMPORTANT_LINKS.map((item) => (
                     <li key={item.label}>
-                      {item.external ? (
-                        <a href={item.href} target="_blank" rel="noreferrer">
-                          <span className="ju-chevron">›</span>
-                          {item.label}
-                        </a>
-                      ) : (
-                        <Link to={item.to}>
-                          <span className="ju-chevron">›</span>
-                          {item.label}
-                        </Link>
-                      )}
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">
+                        <span className="ju-chevron">›</span>
+                        {item.label}
+                      </a>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Column 3 — Information */}
+              {/* Column 3 — Colleges & Institutes */}
               <div>
-                <h3 className="ju-footer-heading">Information</h3>
-                <ul className="ju-info-list">
-                  <li>
-                    <span className="ju-info-icon" aria-hidden="true">
-                      📍
-                    </span>
-                    <span>P. O. Box: 307 Jimma University, Ethiopia.</span>
-                  </li>
-                  <li>
-                    <span className="ju-info-icon" aria-hidden="true">
-                      📞
-                    </span>
-                    <span>
-                      +251 919118944
-                      <br />
-                      +251-471112119
-                    </span>
-                  </li>
-                  <li>
-                    <span className="ju-info-icon" aria-hidden="true">
-                      ✉
-                    </span>
-                    <span>
-                      <a href="mailto:ero@ju.edu.et">ero@ju.edu.et</a>
-                      <br />
-                      <a href="mailto:adijiiroo@gmail.com">adijiiroo@gmail.com</a>
-                    </span>
-                  </li>
+                <h3 className="ju-footer-heading">Colleges &amp; Institutes</h3>
+                <ul className="ju-footer-links">
+                  {COLLEGE_LINKS.map((item) => (
+                    <li key={item.label}>
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">
+                        <span className="ju-chevron">›</span>
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Column 4 — Featured Links */}
+              <div>
+                <h3 className="ju-footer-heading">Featured Links</h3>
+                <ul className="ju-footer-links">
+                  {FEATURED_LINKS.map((item) => (
+                    <li key={item.label}>
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">
+                        <span className="ju-chevron">›</span>
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
