@@ -1,20 +1,32 @@
 :root {
-  /* Official Jimma University Color Palette */
-  --ju-navy: #004A8D;        /* Top utility strip & bottom copyright bar */
-  --ju-blue: #005DAA;        /* Primary header, dropdown menu & main footer */
-  --ju-blue-deep: #004480;   /* Secondary hover / deep accent blue */
-  --ju-dropdown-hover: #1B3554; /* Dark slate blue-gray dropdown hover */
-  --ju-gold: #FFC600;        /* Signature gold / amber accent */
-  --ju-gold-hover: #E5B200;
+  /* Official JU-Forum + ju.edu.et Institutional Color Palette */
+  --ju-top-bar-bg: #0b437f;          /* Deep JU Navy utility & copyright strip */
+  --ju-navbar-bg: #16599f;           /* Official JU-Forum navbar & footer blue */
+  --ju-dropdown-bg: #0056b3;         /* Dropdown menu & heading/icon blue */
+  --ju-dropdown-hover-bg: #1B3554;   /* Dark slate blue-gray dropdown hover */
+  --ju-primary-dark: #0b437f;        /* Primary button fill */
+  --ju-primary-dark-hover: #093668;  /* Primary button hover */
+  --ju-link-blue: #0560c2;           /* Inline links */
+  --ju-badge-blue: #217de0;          /* Active category / filter pills */
+  --ju-gold: #ffd700;                /* Signature gold accent */
+  --ju-gold-muted: #d2bb3c;          /* Muted gold hover accent */
+  --ju-body-bg: #f4f4f4;             /* Clean light page canvas */
 
-  --color-primary: var(--ju-blue);
-  --color-primary-dark: var(--ju-blue-deep);
-  --color-primary-light: #EBF3FA;
+  /* Semantic aliases used across portals */
+  --ju-navy: var(--ju-top-bar-bg);
+  --ju-blue: var(--ju-navbar-bg);
+  --ju-blue-deep: var(--ju-primary-dark-hover);
+  --ju-dropdown-hover: var(--ju-dropdown-hover-bg);
+  --ju-gold-hover: var(--ju-gold-muted);
+
+  --color-primary: var(--ju-primary-dark);
+  --color-primary-dark: var(--ju-primary-dark-hover);
+  --color-primary-light: #e8f1fa;
   --color-accent: var(--ju-gold);
-  --color-bg: #F4F6F9;
-  --color-surface: #FFFFFF;
-  --color-border: #DCE3EC;
-  --color-text: #102A43;
+  --color-bg: var(--ju-body-bg);
+  --color-surface: #ffffff;
+  --color-border: #dce3ec;
+  --color-text: #102a43;
   --color-text-muted: #486581;
 
   /* Semantic Status Badges */
@@ -55,12 +67,12 @@ body,
 }
 
 a {
-  color: var(--ju-blue);
+  color: var(--ju-link-blue);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--ju-blue-deep);
+  color: var(--ju-gold-muted);
   text-decoration: underline;
 }
 
@@ -280,7 +292,7 @@ a:hover {
 .ju-nav-link:hover,
 .ju-nav-link.active,
 .ju-nav-item:hover > .ju-nav-link {
-  color: #FFFFFF;
+  color: var(--ju-gold);
   text-decoration: none;
 }
 
@@ -299,14 +311,14 @@ a:hover {
   border-radius: 999px;
 }
 
-/* CRITICAL HOVER RULE 2: Dropdown Menus & #1B3554 Slate-Gray Hover */
+/* CRITICAL HOVER RULE 2: Dropdown Menus & #1B3554 Slate-Gray Hover + Gold Text */
 .ju-dropdown {
   position: absolute;
   top: 100%;
   left: 0;
-  min-width: 230px;
-  background: var(--ju-blue);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  min-width: 245px;
+  background: var(--ju-dropdown-bg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
   border-top: 3px solid var(--ju-gold);
   list-style: none;
   margin: 0;
@@ -356,8 +368,8 @@ a:hover {
 .ju-dropdown a:hover,
 .ju-dropdown button:hover,
 .ju-dropdown a.active {
-  background: var(--ju-dropdown-hover);
-  color: #FFFFFF;
+  background: var(--ju-dropdown-hover-bg);
+  color: var(--ju-gold);
   text-decoration: none;
   padding-left: 20px;
 }
@@ -592,18 +604,20 @@ a:hover {
 /* =========================================================================
    Cards, Grids, Headers
    ========================================================================= */
-.card {
+.card,
+.block {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-top: 3px solid var(--ju-blue);
+  border-top: 3px solid var(--ju-dropdown-bg);
   border-radius: var(--radius);
   padding: 22px;
   box-shadow: var(--shadow);
   margin-bottom: 20px;
 }
 
-.card h2 {
-  color: var(--ju-navy);
+.card h2,
+.block h2 {
+  color: var(--ju-dropdown-bg);
   font-size: 19px;
 }
 
@@ -790,12 +804,12 @@ textarea:focus {
 }
 
 .btn-primary {
-  background: var(--ju-blue);
+  background: var(--ju-primary-dark);
   color: #FFFFFF;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--ju-blue-deep);
+  background: var(--ju-primary-dark-hover);
   color: #FFFFFF;
 }
 
@@ -1082,11 +1096,16 @@ tr:hover td {
   border-bottom-color: var(--ju-gold);
 }
 
+.pill-active {
+  background: var(--ju-badge-blue);
+  color: #FFFFFF;
+}
+
 /* =========================================================================
-   Official 3-Column Jimma University Footer (#005DAA & #004A8D)
+   Official 4-Column Jimma University Footer (#16599f & #0b437f)
    ========================================================================= */
 .ju-footer-main {
-  background: var(--ju-blue);
+  background: var(--ju-navbar-bg);
   color: #FFFFFF;
   padding: 46px 0 36px;
   border-top: 4px solid var(--ju-gold);
@@ -1094,8 +1113,34 @@ tr:hover td {
 
 .ju-footer-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1.2fr 1fr;
-  gap: 32px;
+  grid-template-columns: 1.25fr 1fr 1fr 1.1fr;
+  gap: 28px;
+}
+
+.ju-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ju-footer-links li {
+  margin-bottom: 8px;
+}
+
+.ju-footer-links a {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  line-height: 1.35;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.ju-footer-links a:hover {
+  color: var(--ju-gold);
+  text-decoration: none;
+  transform: translateX(3px);
 }
 
 .ju-footer-heading {
@@ -1272,6 +1317,12 @@ tr:hover td {
 /* =========================================================================
    Responsive Breakpoints
    ========================================================================= */
+@media (max-width: 1120px) {
+  .ju-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 960px) {
   .ju-feature-grid,
   .ju-footer-grid,
