@@ -6,20 +6,35 @@ import JuLogo from './JuLogo';
 import Footer from './Footer';
 
 const ABOUT_LINKS = [
-  { label: 'About The Library', href: '/#about' },
-  { label: "Director's Message", href: '/#about' },
-  { label: 'Historical Background', href: '/#about' },
-  { label: 'Staff Profile', href: '/#about' },
-  { label: 'Vision And Mission', href: '/#about' },
-  { label: 'Facilities And Services', href: '/#features' },
-  { label: 'Branch Library', href: '/#about' },
-  { label: 'Contact Us', href: '/#events' },
+  { label: 'About The Library', href: 'https://ju.edu.et/ju-library/' },
+  { label: 'Vision & Mission', href: 'https://ju.edu.et/about-ju/' },
+  { label: 'Academic Calendar', href: 'https://ju.edu.et/academic-calendar/' },
+  { label: 'Admission', href: 'https://ju.edu.et/admission/' },
+  { label: 'ICT Development Office', href: 'https://ju.edu.et/ict/' },
+  { label: 'Contact Us', href: 'https://ju.edu.et/contact-us/' },
+];
+
+const COLLEGE_LINKS = [
+  { label: 'Institute of Technology', href: 'https://ju.edu.et/jit/' },
+  { label: 'Agri & Veterinary Medicine', href: 'https://ju.edu.et/agri/' },
+  { label: 'Health Institutes', href: 'https://ju.edu.et/health-institute/' },
+  { label: 'Natural Science', href: 'https://ju.edu.et/natural-sciences/' },
+  {
+    label: 'Social Science',
+    href: 'https://ju.edu.et/social-sciences-and-humanities/',
+  },
+  {
+    label: 'Business & Economics',
+    href: 'https://ju.edu.et/college-of-business-and-conomics/',
+  },
+  { label: 'Law & Governance', href: 'https://ju.edu.et/law-and-governance/' },
 ];
 
 const E_RESOURCE_LINKS = [
-  { label: 'Subscribed Journals', href: '/#events' },
-  { label: 'E-Books', href: '/#stats' },
-  { label: 'Open Access', href: '/#stats' },
+  { label: 'JU Library Portal', href: 'https://ju.edu.et/ju-library/' },
+  { label: 'ASTI Ethiopia', href: 'https://www.asti.cgiar.org/ethiopia' },
+  { label: 'Community Radio', href: 'https://ju.edu.et/community-radio/' },
+  { label: 'Jimma Medical Center', href: 'https://ju.edu.et/jimma-medical-center/' },
 ];
 
 export default function Layout({ children, fullWidth = false }) {
@@ -53,14 +68,16 @@ export default function Layout({ children, fullWidth = false }) {
     setOpenMenu(null);
   };
 
+  const opacTarget = user ? '/student/search' : '/login';
+
   return (
     <div className="app-shell">
-      {/* Tier 1 — Top Utility Bar (#004A8D) */}
+      {/* Tier 1 — Top Utility Bar (#0b437f) */}
       <div className="ju-utility-bar">
         <div className="container ju-utility-inner">
           <div className="ju-utility-left">
             <span className="ju-utility-item">
-              <span className="ju-utility-icon">📍</span> Ethiopia, Jimma
+              <span className="ju-utility-icon">📍</span> President Building, Jimma
             </span>
             <span className="ju-utility-sep">|</span>
             <span className="ju-utility-item">
@@ -69,7 +86,14 @@ export default function Layout({ children, fullWidth = false }) {
             </span>
             <span className="ju-utility-sep">|</span>
             <span className="ju-utility-item">
-              <span className="ju-utility-icon">📞</span> +251-471112202
+              <span className="ju-utility-icon">📞</span> +251-(0)47-111-2202
+            </span>
+            <span className="ju-utility-sep">|</span>
+            <span className="ju-utility-item">
+              <span className="ju-utility-icon">🌐</span>{' '}
+              <a href="https://www.ju.edu.et" target="_blank" rel="noopener noreferrer">
+                www.ju.edu.et
+              </a>
             </span>
           </div>
 
@@ -95,7 +119,7 @@ export default function Layout({ children, fullWidth = false }) {
                   Portal Login
                 </Link>
                 <span className="ju-utility-sep">|</span>
-                <Link to="/register" style={{ color: '#FFC600', fontWeight: 700 }}>
+                <Link to="/register" style={{ color: '#ffd700', fontWeight: 700 }}>
                   Student Register
                 </Link>
               </>
@@ -104,11 +128,11 @@ export default function Layout({ children, fullWidth = false }) {
         </div>
       </div>
 
-      {/* Tier 2 — Main JU Blue Navbar (#005DAA) */}
+      {/* Tier 2 — Main JU Navbar (#16599f) */}
       <header className="ju-navbar">
         <div className="container ju-navbar-inner">
           <Link to="/" className="ju-brand" onClick={closeAll}>
-            <JuLogo height={52} />
+            <JuLogo height={44} />
             <div className="ju-brand-text">
               <span className="ju-brand-title">JIMMA UNIVERSITY</span>
               <span className="ju-brand-sub">JIMMA UNIVERSITY LIBRARY (JIT LMS)</span>
@@ -151,7 +175,12 @@ export default function Layout({ children, fullWidth = false }) {
                     <ul className="ju-dropdown">
                       {ABOUT_LINKS.map((item) => (
                         <li key={item.label}>
-                          <a href={item.href} onClick={closeAll}>
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={closeAll}
+                          >
                             {item.label}
                           </a>
                         </li>
@@ -159,21 +188,28 @@ export default function Layout({ children, fullWidth = false }) {
                     </ul>
                   </li>
 
-                  <li className="ju-nav-item">
-                    <a
-                      href="https://repository.ju.edu.et/"
-                      target="_blank"
-                      rel="noreferrer"
+                  <li className={`ju-nav-item ${openMenu === 'colleges' ? 'open' : ''}`}>
+                    <button
+                      type="button"
                       className="ju-nav-link"
+                      onClick={() => toggleMenu('colleges')}
                     >
-                      REPOSITORY
-                    </a>
-                  </li>
-
-                  <li className="ju-nav-item">
-                    <a href="/#stats" className="ju-nav-link" onClick={closeAll}>
-                      DIGITAL LIBRARY
-                    </a>
+                      COLLEGES &amp; INSTITUTES ▾
+                    </button>
+                    <ul className="ju-dropdown">
+                      {COLLEGE_LINKS.map((item) => (
+                        <li key={item.label}>
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={closeAll}
+                          >
+                            {item.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
 
                   <li className={`ju-nav-item ${openMenu === 'eres' ? 'open' : ''}`}>
@@ -187,7 +223,12 @@ export default function Layout({ children, fullWidth = false }) {
                     <ul className="ju-dropdown">
                       {E_RESOURCE_LINKS.map((item) => (
                         <li key={item.label}>
-                          <a href={item.href} onClick={closeAll}>
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={closeAll}
+                          >
                             {item.label}
                           </a>
                         </li>
@@ -197,7 +238,7 @@ export default function Layout({ children, fullWidth = false }) {
 
                   <li className="ju-nav-item">
                     <NavLink
-                      to="/catalog"
+                      to={opacTarget}
                       className={({ isActive }) => `ju-nav-link ${isActive ? 'active' : ''}`}
                       onClick={closeAll}
                     >
@@ -228,7 +269,7 @@ export default function Layout({ children, fullWidth = false }) {
                   </li>
                   <li className="ju-nav-item">
                     <NavLink
-                      to="/catalog"
+                      to="/student/search"
                       className={({ isActive }) => `ju-nav-link ${isActive ? 'active' : ''}`}
                       onClick={closeAll}
                     >
@@ -244,6 +285,29 @@ export default function Layout({ children, fullWidth = false }) {
                       MY ACCOUNT
                     </NavLink>
                   </li>
+                  <li className={`ju-nav-item ${openMenu === 'colleges' ? 'open' : ''}`}>
+                    <button
+                      type="button"
+                      className="ju-nav-link"
+                      onClick={() => toggleMenu('colleges')}
+                    >
+                      COLLEGES ▾
+                    </button>
+                    <ul className="ju-dropdown ju-dropdown-right">
+                      {COLLEGE_LINKS.map((item) => (
+                        <li key={item.label}>
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={closeAll}
+                          >
+                            {item.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
                   <li className={`ju-nav-item ${openMenu === 'eres' ? 'open' : ''}`}>
                     <button
                       type="button"
@@ -255,16 +319,16 @@ export default function Layout({ children, fullWidth = false }) {
                     <ul className="ju-dropdown ju-dropdown-right">
                       {E_RESOURCE_LINKS.map((item) => (
                         <li key={item.label}>
-                          <a href={item.href} onClick={closeAll}>
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={closeAll}
+                          >
                             {item.label}
                           </a>
                         </li>
                       ))}
-                      <li>
-                        <a href="https://repository.ju.edu.et/" target="_blank" rel="noreferrer">
-                          Institutional Repository
-                        </a>
-                      </li>
                     </ul>
                   </li>
                 </>
@@ -400,7 +464,7 @@ export default function Layout({ children, fullWidth = false }) {
 
                   <li className="ju-nav-item">
                     <NavLink
-                      to="/catalog"
+                      to="/student/search"
                       className={({ isActive }) => `ju-nav-link ${isActive ? 'active' : ''}`}
                       onClick={closeAll}
                     >
