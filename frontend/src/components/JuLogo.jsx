@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 
-const JU_LOGO_URL = 'https://ju.edu.et/wp-content/uploads/2022/12/main-logo.png';
+const LOCAL_LOGO_URL = '/img/main-logo.png';
+const REMOTE_LOGO_URL = 'https://ju.edu.et/wp-content/uploads/2022/12/main-logo.png';
 
-export default function JuLogo({ height = 52 }) {
-  const [failed, setFailed] = useState(false);
+export default function JuLogo({ height = 44 }) {
+  // 0 = local asset, 1 = remote ju.edu.et asset, 2 = inline SVG crest fallback
+  const [stage, setStage] = useState(0);
 
-  if (failed) {
+  if (stage === 2) {
     return (
       <svg
         width={height}
@@ -18,17 +20,17 @@ export default function JuLogo({ height = 52 }) {
       >
         <path
           d="M10 10H54V32C54 45 43 54 32 58C21 54 10 45 10 32V10Z"
-          fill="#004A8D"
-          stroke="#FFC600"
+          fill="#0b437f"
+          stroke="#ffd700"
           strokeWidth="3"
         />
-        <circle cx="32" cy="28" r="10" fill="#FFC600" />
+        <circle cx="32" cy="28" r="10" fill="#ffd700" />
         <path d="M22 39H42L38 46H26L22 39Z" fill="#FFFFFF" />
         <text
           x="32"
           y="32"
           textAnchor="middle"
-          fill="#004A8D"
+          fill="#0b437f"
           fontSize="11"
           fontWeight="800"
           fontFamily="sans-serif"
@@ -39,13 +41,15 @@ export default function JuLogo({ height = 52 }) {
     );
   }
 
+  const src = stage === 0 ? LOCAL_LOGO_URL : REMOTE_LOGO_URL;
+
   return (
     <img
-      src={JU_LOGO_URL}
+      src={src}
       alt="Jimma University Logo"
       className="ju-logo-img"
-      style={{ height, width: 'auto' }}
-      onError={() => setFailed(true)}
+      style={{ height, width: 'auto', objectFit: 'contain' }}
+      onError={() => setStage((s) => Math.min(s + 1, 2))}
     />
   );
 }
