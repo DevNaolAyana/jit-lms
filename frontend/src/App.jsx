@@ -93,6 +93,14 @@ export default function App() {
 
       {/* Student / Academic Staff Portal */}
       <Route
+        path="/student/search"
+        element={
+          <ProtectedRoute allowedRoles={['student', 'staff', 'librarian', 'admin']}>
+            <SearchCatalogPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/catalog"
         element={
           <ProtectedRoute allowedRoles={['student', 'staff', 'librarian', 'admin']}>
